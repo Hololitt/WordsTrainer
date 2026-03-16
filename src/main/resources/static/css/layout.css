@@ -1,0 +1,166 @@
+/* ===== Layout Theme (GitHub Dark inspired) ===== */
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --border: #30363d;
+  --text: #c9d1d9;
+  --muted: #8b949e;
+  --accent: #2f81f7;
+  --danger: #f85149;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Helvetica, Arial, sans-serif;
+}
+
+/* ===== Topbar ===== */
+.topbar {
+  height: 56px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* ===== Brand (left icon) ===== */
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.brand-logo {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+  transition: opacity 0.15s ease;
+}
+
+.brand:hover .brand-logo {
+  opacity: 0.8;
+}
+
+/* ===== Profile button (right icon) ===== */
+.profile-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.profile-btn img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  object-fit: cover;
+  transition: transform 0.15s ease, border 0.15s ease;
+}
+
+.profile-btn img:hover {
+  transform: scale(1.05);
+  border-color: var(--accent);
+}
+
+/* ===== Overlay ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 140;
+}
+
+.overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===== Right Sidebar ===== */
+.profile-sidebar {
+  position: fixed;
+  top: 10px;
+  right: -320px;
+  width: 300px;
+  height: calc(100vh - 20px);
+
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;          /* ? более м€гкие углы */
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+
+  display: flex;
+  flex-direction: column;
+  transition: right 0.25s ease;
+  z-index: 150;
+}
+
+.profile-sidebar.show {
+  right: 10px;
+}
+
+/* ===== Sidebar Header ===== */
+.profile-sidebar-header {
+  height: 56px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.profile-sidebar-header button {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.profile-sidebar-header button:hover {
+  color: var(--text);
+}
+
+/* ===== Sidebar Navigation ===== */
+.profile-sidebar-nav {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-sidebar-nav a {
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 14px;
+  transition: background 0.15s ease;
+}
+
+.profile-sidebar-nav a:hover {
+  background: #21262d;
+}
+
+.profile-sidebar-nav hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 8px 0;
+}
+
+.profile-sidebar-nav .danger {
+  color: var(--danger);
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Training Result</title>
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/result.css">
+</head>
+<body>
+
+<div class="page-container">
+
+    <h2>Training result</h2>
+
+    <div id="stats" class="stats">
+        <div class="stat-card">
+            <span class="stat-value" id="totalCards">0</span>
+            <span class="stat-label">Total cards</span>
+        </div>
+
+        <div class="stat-card danger">
+            <span class="stat-value" id="totalMistakes">0</span>
+            <span class="stat-label">Total mistakes</span>
+        </div>
+    </div>
+
+    <ul id="learned" class="learned-list"></ul>
+
+    <button class="primary" onclick="backToDashboard()">
+        Back to dashboard
+    </button>
+
+</div>
+
+<script src="/js/result.js"></script>
+<script src="/js/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings</title>
+  <link rel="stylesheet" href="/css/settings.css">
+    <link rel="stylesheet" href="/css/layout.css">
+
+</head>
+<body>
+
+<div class="page">
+  <header class="header">
+    <h1>WordsTrainer Settings</h1>
+    <a class="back-link" href="/">← back to main page</a>
+  </header>
+
+  <form class="settings-card" id="settingsForm">
+
+    <div class="field">
+      <label>Count of cards for an repetition</label>
+      <input type="number" id="countLanguageCardsToRepeat" min="1">
+      <div class="field-hint" id="hint-countLanguageCardsToRepeat"></div>
+    </div>
+
+
+    <div class="field">
+      <label>Correct answers count to finish</label>
+      <input type="number" id="correctAnswersCountToFinish" min="1" max="100">
+      <div class="field-hint" id="hint-correctAnswersCountToFinish"></div>
+    </div>
+
+    <div class="field">
+      <label>Additional training type</label>
+      <select id="flashCardsTrainingVariety">
+        <option value="MIX">All other types</option>
+        <option value="CHOOSE_ANSWER">Choose the right translation</option>
+        <option value="MATCH_WORDS_WITH_TRANSLATIONS">
+Matching words and translations        </option>
+        <option value="NO_TRAINING">
+Without matching words        </option>
+      </select>
+    </div>
+    <div class="field-hint" id="hint-flashCardsTrainingVariety"></div>
+
+    <div class="field checkbox">
+      <input type="checkbox" id="languageCardsWritingEnabled">
+      <label for="languageCardsWritingEnabled">
+Enable writing mode      </label>
+    </div>
+    <div class="field-hint" id="hint-languageCardsWritingEnabled"></div>
+
+
+
+    <div class="field">
+      <label>Translation request</label>
+      <select id="translationRequestVariety">
+        <option value="WORD">word → translation</option>
+        <option value="TRANSLATION">translation → word</option>
+        <option value="MIX">Both types</option>
+      </select>
+    </div>
+    <div class="field-hint" id="hint-translationRequestVariety"></div>
+
+    <div class="field checkbox">
+      <input type="checkbox" id="correctAnswersDecrementIfMistakeEnabled">
+      <label for="correctAnswersDecrementIfMistakeEnabled">
+       Decrement progress if mistake
+      </label>
+    </div>
+    <div class="field-hint" id="hint-correctAnswersDecrementIfMistakeEnabled"></div>
+
+    <button type="submit" class="save-btn">
+     save settings
+    </button>
+
+    <p class="message" id="message"></p>
+
+  </form>
+</div>
+<script src="/js/settings.js"></script>
+<script src="/js/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration</title>
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Registration</h2>
+
+    <input id="reg-name" placeholder="Nickname">
+    <input id="reg-email" placeholder="Email">
+    <input id="reg-password" type="password" placeholder="Password">
+
+    <button onclick="register()">Sign up</button>
+
+    <p class="switch">
+       Already have an account?
+        <a href="/login">Sign in</a>
+    </p>
+
+    <p id="message"></p>
+</div>
+
+<script src="/js/auth.js"></script>
+</body>
+</html>

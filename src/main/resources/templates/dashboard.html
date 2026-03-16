@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Words Trainer</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/layout.css">
+</head>
+
+<body class="dark">
+
+
+<div class="overlay" id="overlay"></div>
+
+<main class="main-content">
+    <h1>Words Trainer</h1>
+    <p class="subtitle">Choose training type</p>
+
+    <div class="cards-grid">
+
+        <div class="card" data-static-url="/components/create-cards.html">
+            <h2>Start training</h2>
+            <p>Set cards and start</p>
+        </div>
+
+
+        <div class="card" data-static-url="/components/training-matching.html">
+            <h2>Matching</h2>
+            <p>Matching word with translations</p>
+        </div>
+
+        <div class="card" data-static-url="/profile#cards">
+            <h2>All cards</h2>
+            <p>Your learned cards</p>
+        </div>
+
+        <!-- Динамические режимы -->
+        <div class="card" data-training-type="most-difficult">
+            <h2>Hard cards</h2>
+            <p>Language cards with most mistake-count.</p>
+        </div>
+
+        <div class="card" data-training-type="recommended">
+            <h2>Recommended cards</h2>
+            <p>Language cards with small repeat-count.</p>
+        </div>
+
+        <div class="card" data-training-type="random">
+            <h2>Random cards</h2>
+            <p>Random selection of cards.</p>
+        </div>
+
+        <div class="card" data-static-url="/api/words-trainer/cards/created">
+            <h2>Created Cards</h2>
+            <p>Created but not learned cards</p>
+        </div>
+
+    </div>
+</main>
+
+
+<script src="/js/layout.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Matching Training</title>
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/matching.css">
+</head>
+<body class="dark">
+
+<div class="training-wrapper">
+
+    <div class="training-header">
+        <h2>Соедините слова с переводами</h2>
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span id="progressText">0%</span>
+        </div>
+    </div>
+
+    <div class="matching-container">
+        <div class="column left-column" id="wordsColumn"></div>
+        <div class="column right-column" id="translationsColumn"></div>
+    </div>
+
+    <button class="cancel-btn" id="cancelBtn">
+        Отменить тренировку
+    </button>
+
+</div>
+
+<script src="/js/matching.js"></script>
+<script src="/js/layout.js"></script>
+</body>
+</html>

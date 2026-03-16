@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Creating of cards</title>
+
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/create-cards.css">
+</head>
+
+<body>
+
+<div class="page-container">
+    <div class="card-wrapper">
+
+        <h2>Create cards</h2>
+
+        <div class="card-inputs">
+            <input id="word" placeholder="Word">
+            <input id="translation" placeholder="Translation">
+            <button class="primary" onclick="addCard()">Add</button>
+        </div>
+
+        <h3>Created cards</h3>
+        <ul id="cardsList"></ul>
+
+        <button class="primary start-btn" onclick="validateAndStart()">
+         Start training
+        </button>
+
+        <button class="danger back-btn" onclick="backToDashboard()">
+            Back
+        </button>
+
+    </div>
+</div>
+
+<script src="/js/layout.js" defer></script>
+<script src="/js/create-cards.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+/* ===== Modal ===== */
+.training-modal {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(13,17,23,0.55); /* GitHub-dark оттенок */
+  z-index: 10;
+}
+
+/* ===== Card ===== */
+.training-card {
+  width: 100%;
+  max-width: 450px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 30px 25px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* ===== Заголовок ===== */
+.training-card h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* ===== Статистика и список слов ===== */
+#resultStats {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+#resultWords {
+  font-size: 14px;
+  color: var(--text);
+  max-height: 200px;
+  overflow-y: auto;
+  text-align: left;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #0d1117;
+}
+
+/* ===== Кнопки ===== */
+.training-card .submit-btn {
+  width: 100%;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  border: none;
+  background: #28a745;
+  color: #fff;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.training-card .submit-btn:hover {
+  background: #218838;
+  transform: translateY(-1px);
+}
+
+.training-card .submit-btn:active {
+  transform: translateY(1px);
+}
+
+/* ===== Scrollbar для списка слов ===== */
+#resultWords::-webkit-scrollbar {
+  width: 6px;
+}
+
+#resultWords::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 3px;
+}
+
+#resultWords::-webkit-scrollbar-track {
+  background: #0d1117;
+}

@@ -1,0 +1,28 @@
+<!-- ===== Topbar ===== -->
+<header class="topbar">
+    <meta charset="UTF-8">
+    <a href="/" class="brand">
+        <img src="/img/WordsTrainer.png" class="brand-logo" alt="logo">
+    </a>
+
+    <button class="profile-btn" id="profileBtn">
+        <img src="/img/bee.png" alt="avatar">
+    </button>
+</header>
+
+<!-- ===== Right Profile Sidebar ===== -->
+<aside class="profile-sidebar" id="profileSidebar">
+    <div class="profile-sidebar-header">
+        <span>Аккаунт</span>
+        <button id="closeProfileSidebar">✕</button>
+    </div>
+
+    <nav class="profile-sidebar-nav">
+        <a href="/profile">👤 profile</a>
+        <a href="/settings">⚙️ settings</a>
+        <hr>
+        <a href="/api/auth/logout" class="danger">🚪 logout</a>
+    </nav>
+</aside>
+
+<div class="overlay" id="overlay"></div>

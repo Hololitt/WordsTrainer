@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>WordsTrainer · Cards</title>
+
+  <link rel="stylesheet" href="/css/profile.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js" defer></script>
+</head>
+
+<body class="dark">
+
+
+<header class="topbar">
+  <a href="/" class="brand">
+    <img src="/img/WordsTrainer.png" class="brand-logo" alt="logo">
+    <span class="brand-text">WordsTrainer</span>
+  </a>
+
+  <div class="profile-wrapper">
+    <button class="profile-btn" id="profileBtn">
+      <img src="/img/bee.png" alt="avatar">
+    </button>
+  </div>
+</header>
+
+<!-- ===== Profile Sidebar ===== -->
+<aside class="profile-sidebar" id="profileSidebar">
+  <div class="profile-sidebar-header">
+    <span>Account</span>
+    <button id="closeProfileSidebar">✕</button>
+  </div>
+
+  <nav class="profile-sidebar-nav">
+    <a href="/profile">👤 Profile</a>
+    <a href="/settings">⚙️ Settings</a>
+    <hr>
+    <a href="api/auth/logout" class="danger">🚪 Logout</a>
+  </nav>
+</aside>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="layout">
+
+  <!-- ===== Left Sidebar ===== -->
+  <aside class="sidebar">
+    <nav>
+      <a href="#stats-card">📈 Stats</a>
+      <a href="#cards">📚 Cards</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+
+    <h1>Cards</h1>
+
+    <section class="chart-section" id="stats-card">
+      <h2>Learning-Stats</h2>
+
+      <div class="stats-cards">
+        <div class="stat-card">
+          <span class="stat-value" id="learnedTotal">0</span>
+          <span class="stat-label">Learned Words</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-value" id="bestDay">—</span>
+          <span class="stat-label">Best day</span>
+        </div>
+      </div>
+
+      <canvas id="learnedChart" style="margin-top: 20px"></canvas>
+    </section>
+
+    <section class="table-section" id="cards">
+      <div class="table-header">
+        <h2>Все карточки</h2>
+        <input id="searchInput" class="search-input"
+               placeholder="Search throw word and translation">
+      </div>
+
+      <table>
+        <thead>
+        <tr>
+          <th>Word</th>
+          <th>Translation</th>
+          <th>RepetitionCount</th>
+          <th>Mistakes</th>
+          <th></th>
+        </tr>
+        </thead>
+        <tbody id="cardsTable"></tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<div class="modal" id="editModal">
+  <div class="modal-content">
+    <h3>Redact card</h3>
+
+    <input id="editWord" placeholder="Word">
+    <input id="editTranslation" placeholder="Translation">
+
+    <div class="modal-actions">
+      <button onclick="closeModal()">Cancel</button>
+      <button class="primary" onclick="saveEdit()">Save</button>
+    </div>
+  </div>
+</div>
+<script src="js/profile.js"></script>
+</body>
+</html>

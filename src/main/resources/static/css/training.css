@@ -1,0 +1,194 @@
+
+.training-modal {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(13, 17, 23, 0.55); /* GitHub-dark оттенок */
+  z-index: 10; /* ниже topbar z-index (например 40) */
+}
+
+
+.training-card {
+  width: 100%;
+  max-width: 500px;
+  background: var(--panel); /* GitHub panel цвет */
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25); /* чуть м€гче */
+  text-align: center;
+  z-index: 20; /* поверх затемнени€, но под topbar */
+}
+
+
+.training-card h2 {
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.training-card input {
+  width: 90%;
+  margin: 0 auto 20px auto;
+  display: block;
+  padding: 10px 14px;
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+
+.training-card input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* ===== Submit Button ===== */
+.submit-btn {
+  display: block;
+  width: 100%;
+  padding: 12px 0;
+  font-size: 16px;
+  font-weight: 600;
+  background: #28a745;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.submit-btn:hover {
+  background: #218838;
+  transform: translateY(-1px);
+}
+
+.submit-btn:active {
+  transform: translateY(1px);
+}
+
+/* ===== Cancel Button ===== */
+.cancel-btn {
+  display: block;
+  width: 60%;
+  margin: 16px auto 0 auto;
+  padding: 8px 0;
+  font-size: 13px;
+  font-weight: 600;
+  background: #da3633;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.cancel-btn:hover {
+  background: #b32a28;
+  transform: translateY(-1px);
+}
+
+.cancel-btn:active {
+  transform: translateY(1px);
+}
+
+/* ===== Feedback & Progress ===== */
+.feedback {
+  margin-top: 12px;
+  font-size: 14px;
+  min-height: 20px;
+}
+
+.progress {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.modal {
+  position: fixed;
+  top: 56px; /* ниже topbar */
+  inset-inline: 0;
+  bottom: 0;
+  background: rgba(13,17,23,0.6); /* GitHub-dark оттенок */
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 20; /* чуть выше training-card */
+}
+
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--panel);
+  padding: 20px;
+  border-radius: 16px;
+  width: 320px;
+  text-align: center;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  gap: 10px;
+}
+
+.modal-actions button {
+  flex: 1;
+  padding: 10px 0;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  border: none;
+  font-size: 14px;
+}
+
+.modal-actions .primary {
+  background: #da3633;
+  color: #fff;
+}
+
+.modal-actions .primary:hover {
+  background: #b32a28;
+}
+
+.modal-actions .danger {
+  background: #30363d;
+  color: #fff;
+}
+
+.modal-actions .danger:hover {
+  background: #444c56;
+}
+
+.dont-know-btn {
+  display: block;
+  width: 100%;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+  background: #6e7681;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.dont-know-btn:hover {
+  background: #8b949e;
+  transform: translateY(-1px);
+}
