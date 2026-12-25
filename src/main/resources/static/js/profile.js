@@ -80,6 +80,7 @@ async function saveEdit() {
     credentials: 'include',
     headers: {'Content-Type':'application/json'},
     body: JSON.stringify({
+    id: editingId,
       word: editWord.value,
       translation: editTranslation.value
     })

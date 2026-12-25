@@ -128,6 +128,7 @@ return ResponseEntity.ok(new FlashCardListDTO(true, sortedList));
         languageCardService.resetLastRepeated(userId);
         languageCardService.saveLanguageCardList(cardSet, userId);
         languageCardCacheService.deleteCreatedLanguageCards(userId);
+        languageCardCacheService.deleteCachedLanguageCards(userId);
 
         return ResponseEntity.ok(new TrainingResultDTO(learnedCards, mistakes));
     }

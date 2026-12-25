@@ -110,6 +110,7 @@ public class LanguageCardController {
 OperationStatus operationStatus = languageCardService.updateLanguageCard(form, userId, id);
 
 if(operationStatus.equals(OperationStatus.SUCCESS)){
+    languageCardService.deleteLanguageCardsCache(userId);
     return ResponseEntity.ok().build();
 }else{
     return ResponseEntity.notFound().build();

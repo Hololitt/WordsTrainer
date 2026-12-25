@@ -59,6 +59,7 @@ public class LanguageCardCacheService {
     public List<LanguageCard> getCreatedLanguageCards(long userId){
         return createdLanguageCardsByUsers.get(userId);
     }
+
     public List<LanguageCard> getLanguageCardsByUser() throws AccessDeniedException {
         long userId = currentUserProvider.getUserId();
         if (cachedLanguageCardsByUser.containsKey(userId)) {
@@ -84,5 +85,9 @@ public class LanguageCardCacheService {
                 break;
             }
         }
+    }
+
+    public void deleteCachedLanguageCards(long userId){
+        cachedLanguageCardsByUser.remove(userId);
     }
 }

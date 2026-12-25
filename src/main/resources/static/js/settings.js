@@ -1,148 +1,41 @@
-document.getElementById('settingsForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
 
-    const body = {
-        countLanguageCardsToRepeat: Number(document.getElementById('countLanguageCardsToRepeat').value),
-        correctAnswersCountToFinish: Number(document.getElementById('correctAnswersCountToFinish').value),
-        flashCardsTrainingVariety: document.getElementById('flashCardsTrainingVariety').value,
-        languageCardsWritingEnabled: document.getElementById('languageCardsWritingEnabled').checked,
-        translationRequestVariety: document.getElementById('translationRequestVariety').value,
-        correctAnswersDecrementIfMistakeEnabled:
-            document.getElementById('correctAnswersDecrementIfMistakeEnabled').checked
-    };
-
-    const res = await fetch('/api/WordsTrainer/settings/setSettings', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        credentials: 'include',
-        body: JSON.stringify(body)
-    });
-
-    document.getElementById('message').innerText =
-        res.ok ? 'Настройки сохранены' : 'Ошибка сохранения';
-});
-
-async function loadSettings() {
-    const res = await fetch('/api/WordsTrainer/settings/getSettings', {
-        credentials: 'include'
-    });
-
-    if (!res.ok) return;
-
-    const s = await res.json();
-
-    // number
-    setValue(
-        'countLanguageCardsToRepeat',
-        s.countLanguageCardsToRepeat
-    );
-
-    setValue(
-        'correctAnswersCountToFinish',
-        s.correctAnswersCountToFinish
-    );
-
-    // select
-    setValue(
-        'flashCardsTrainingVariety',
-        s.flashCardsTrainingVariety,
-        formatFlashTraining
-    );
-
-    setValue(
-        'translationRequestVariety',
-        s.translationRequestVariety,
-        formatTranslationVariety
-    );
-
-    // checkbox
-    setCheckbox(
-        'languageCardsWritingEnabled',
-        s.languageCardsWritingEnabled
-    );
-
-    setCheckbox(
-        'correctAnswersDecrementIfMistakeEnabled',
-        s.correctAnswersDecrementIfMistakeEnabled
-    );
-}
-
-function setValue(id, value, formatter) {
-    const field = document.getElementById(id);
-    const hint = document.getElementById(`hint-${id}`);
-
-    if (!field) return;
-
-    field.value = value;
-
-    if (hint) {
-        hint.innerText =
-            `Current value: ${formatter ? formatter(value) : value}`;
-    }
-}
-
-
-function setCheckbox(id, value) {
-    const checkbox = document.getElementById(id);
-    const hint = document.getElementById(`hint-${id}`);
-
-    if (!checkbox) return;
-
-    checkbox.checked = value;
-
-    if (hint) {
-        hint.innerText =
-            `Current value: ${value ? 'Enabled' : 'Disabled'}`;
-    }
-}
-
-
-/* Человеческие названия enum’ов */
-function formatFlashTraining(v) {
-    return {
-        MIX: 'Mix training',
-        CHOOSE_ANSWER: 'Choosing right answer',
-        MATCH_WORDS_WITH_TRANSLATIONS: 'Matching words with translations',
-        NO_TRAINING: 'Without additional training'
-    }[v];
-}
-
-function formatTranslationVariety(v) {
-    return {
-        WORD: 'word → translation',
-        TRANSLATION: 'translation → word',
-        MIX: 'both types'
-    }[v];
-}
-
-loadSettings();
-const api = '/api/WordsTrainer/settings';
+const API = '/api/WordsTrainer/settings';
 
 const form = document.getElementById('settingsForm');
 const messageEl = document.getElementById('message');
 
-form.addEventListener('submit', async (e) => {
+if (form) {
+    form.addEventListener('submit', saveSettings);
+    loadSettings();
+}
+
+async function saveSettings(e) {
     e.preventDefault();
 
     const payload = {
         countLanguageCardsToRepeat: Number(
             document.getElementById('countLanguageCardsToRepeat').value
         ),
+
         correctAnswersCountToFinish: Number(
             document.getElementById('correctAnswersCountToFinish').value
         ),
+
         flashCardsTrainingVariety:
             document.getElementById('flashCardsTrainingVariety').value,
+
         languageCardsWritingEnabled:
             document.getElementById('languageCardsWritingEnabled').checked,
+
         translationRequestVariety:
             document.getElementById('translationRequestVariety').value,
+
         correctAnswersDecrementIfMistakeEnabled:
-            document.getElementById('correctAnswersDecrementIfMistakeEnabled').value
+            document.getElementById('correctAnswersDecrementIfMistakeEnabled').checked
     };
 
     try {
-        const res = await fetch(`${api}/setSettings`, {
+        const res = await fetch(`${API}/setSettings`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -154,44 +47,131 @@ form.addEventListener('submit', async (e) => {
         if (res.ok) {
             showMessage('Settings are updated');
         } else if (res.status === 400) {
+            const errorDetails = await res.text();
+
+            console.error('Bad request:', {
+                status: res.status,
+                response: errorDetails,
+                payload: payload
+            });
+
             showMessage('Wrong request');
         } else if (res.status === 403) {
-            showMessage('No roots');
+            showMessage('No rights');
         } else {
+            console.error('Settings saving failed:', res.status);
             showMessage('Problem with saving');
         }
-    } catch (e) {
+
+    } catch (error) {
+        console.error('Connection error:', error);
         showMessage('Problem with connection with server');
     }
-});
-
-function showMessage(text) {
-    messageEl.innerText = text;
 }
 
-
-
-    fetch('/templates/topbar.html')
-      .then(response => response.text())
-      .then(html => {
-        document.getElementById('topbar-container').innerHTML = html;
-        const profileBtn = document.getElementById('profileBtn');
-        const sidebar = document.getElementById('profileSidebar');
-        const overlay = document.getElementById('overlay');
-        const closeBtn = document.getElementById('closeProfileSidebar');
-
-        profileBtn.addEventListener('click', () => {
-          sidebar.classList.add('show');
-          overlay.classList.add('show');
+async function loadSettings() {
+    try {
+        const res = await fetch(`${API}/getSettings`, {
+            credentials: 'include'
         });
 
-        closeBtn.addEventListener('click', () => {
-          sidebar.classList.remove('show');
-          overlay.classList.remove('show');
-        });
+        if (!res.ok) {
+            console.error('Failed to load settings:', res.status);
+            return;
+        }
 
-        overlay.addEventListener('click', () => {
-          sidebar.classList.remove('show');
-          overlay.classList.remove('show');
-        });
-      });
+        const s = await res.json();
+
+        // Number fields
+        setValue(
+            'countLanguageCardsToRepeat',
+            s.countLanguageCardsToRepeat
+        );
+
+        setValue(
+            'correctAnswersCountToFinish',
+            s.correctAnswersCountToFinish
+        );
+
+        // Select fields
+        setValue(
+            'flashCardsTrainingVariety',
+            s.flashCardsTrainingVariety,
+            formatFlashTraining
+        );
+
+        setValue(
+            'translationRequestVariety',
+            s.translationRequestVariety,
+            formatTranslationVariety
+        );
+
+        // Checkbox fields
+        setCheckbox(
+            'languageCardsWritingEnabled',
+            s.languageCardsWritingEnabled
+        );
+
+        setCheckbox(
+            'correctAnswersDecrementIfMistakeEnabled',
+            s.correctAnswersDecrementIfMistakeEnabled
+        );
+
+    } catch (error) {
+        console.error('Failed to load settings:', error);
+    }
+}
+
+function setValue(id, value, formatter) {
+    const field = document.getElementById(id);
+    const hint = document.getElementById(`hint-${id}`);
+
+    if (!field) return;
+
+    field.value = value ?? '';
+
+    if (hint) {
+        const displayValue = formatter
+            ? formatter(value)
+            : value;
+
+        hint.innerText = `Current value: ${displayValue ?? value}`;
+    }
+}
+
+function setCheckbox(id, value) {
+    const checkbox = document.getElementById(id);
+    const hint = document.getElementById(`hint-${id}`);
+
+    if (!checkbox) return;
+
+    checkbox.checked = Boolean(value);
+
+    if (hint) {
+        hint.innerText =
+            `Current value: ${checkbox.checked ? 'Enabled' : 'Disabled'}`;
+    }
+}
+
+function formatFlashTraining(v) {
+    return {
+        MIX: 'Mix training',
+        CHOOSE_ANSWER: 'Choosing right answer',
+        MATCH_WORDS_WITH_TRANSLATIONS: 'Matching words with translations',
+        NO_TRAINING: 'Without additional training'
+    }[v] ?? v;
+}
+
+function formatTranslationVariety(v) {
+    return {
+        WORD_TO_TRANSLATION: 'word → translation',
+        TRANSLATION_TO_WORD: 'translation → word',
+        MIX: 'both types'
+    }[v] ?? v;
+}
+
+function showMessage(text) {
+    if (messageEl) {
+        messageEl.innerText = text;
+    }
+}
